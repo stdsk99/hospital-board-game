@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>โรงพยาบาลจำลอง เกมดูแลเครื่องมือแพทย์</title>
+<meta name="claude:search" content="บอร์ดเกมสำหรับสอนวิชาเครื่องมือแพทย์ ให้นักศึกษา 3-4 ทีมแข่งกันดูแลเครื่องมือในโรงพยาบาลสมมติบนจอโปรเจกเตอร์ ทีมทอยเต๋าเดินบนกระดาน 16 ช่อง ซื้อเครื่อง ตรวจรับ ทำ PM ซ่อม และรับมือประกาศเรียกคืน เพื่อเก็บดาวความปลอดภัยผู้ป่วย หน้าตาเป็นกระดานสีเขียวน้ำทะเลกับแผงของแต่ละทีม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <h1><i class="ti ti-building-hospital" aria-hidden="true"></i> โรงพยาบาลจำลอง</h1>
+  <nav>
+    <button id="navGame" class="tab on">เกม</button>
+    <button id="navRules" class="tab">กติกา</button>
+    <button id="navTeacher" class="tab">สำหรับอาจารย์</button>
+  </nav>
+</header>
+
+<main id="app">
+  <section id="setup" class="screen">
+    <div class="setupCard">
+      <h2>เริ่มเกมใหม่</h2>
+      <p class="lead">นักศึกษาแต่ละทีมรับบทเจ้าหน้าที่ดูแลเครื่องมือแพทย์ของโรงพยาบาลชุมชนสมมติ ทีมที่มีดาวความปลอดภัยผู้ป่วยมากที่สุดเมื่อจบปีชนะ</p>
+      <div class="row">
+        <label>จำนวนทีม
+          <select id="optTeams"><option value="3">3 ทีม</option><option value="4" selected>4 ทีม</option></select></label>
+        <label>ความยาวเกม
+          <select id="optMonths"><option value="12" selected>12 เดือน (ราว 60-70 นาที)</option><option value="6">6 เดือน (ราว 30-35 นาที)</option></select></label>
+      </div>
+      <div id="teamNames" class="names"></div>
+      <details class="adv">
+        <summary>ตัวเลขในเกม (ค่าสมมติ ปรับได้)</summary>
+        <div class="row">
+          <label>เงินตั้งต้น <input id="optStartCoins" type="number" min="0" max="50" value="10"></label>
+          <label>งบต่อเดือน <input id="optMonthly" type="number" min="0" max="20" value="4"></label>
+          <label>ช่างต่อเดือน <input id="optTechs" type="number" min="0" max="6" value="2"></label>
+        </div>
+      </details>
+      <div class="row btns">
+        <button id="btnStart" class="primary big"><i class="ti ti-player-play" aria-hidden="true"></i> เริ่มเกม</button>
+        <button id="btnResume" class="big" hidden><i class="ti ti-history" aria-hidden="true"></i> เล่นต่อเกมเดิม</button>
+      </div>
+      <p class="small">ตัวเลขทุกตัวในเกมเป็นค่าสมมติ เวลาเล่นเป็นการประมาณ ยังไม่ได้ลองเล่นกับนักศึกษาจริง</p>
+    </div>
+  </section>
+
+  <section id="game" class="screen" hidden>
+    <div class="layout">
+      <div class="boardWrap">
+        <div id="board" class="board"></div>
+      </div>
+      <div id="teams" class="teams"></div>
+    </div>
+    <div id="log" class="log" aria-live="polite"></div>
+  </section>
+
+  <section id="results" class="screen" hidden></section>
+  <section id="rules" class="screen doc" hidden></section>
+  <section id="teacher" class="screen doc" hidden></section>
+</main>
+
+<div id="modal" class="modalBack" hidden><div class="modal" role="dialog" aria-modal="true" id="modalBox"></div></div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
