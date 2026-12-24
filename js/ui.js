@@ -118,7 +118,7 @@
         <div class="head"><h3>${esc(t.name)}</h3>
           <div class="stats"><span class="star" title="ดาวความปลอดภัยผู้ป่วย"><i class="ti ti-star-filled" aria-hidden="true"></i>${t.stars}</span>
           <span title="เงิน"><i class="ti ti-coin" aria-hidden="true"></i>${t.coins}</span>
-          <span title="ช่างที่เหลือเดือนนี้"><i class="ti ti-user-cog" aria-hidden="true"></i>${t.techs}</span>
+          <span title="ช่างที่เหลือเดือนนี้"><i class="ti ti-users" aria-hidden="true"></i>${t.techs}</span>
           ${t.skip ? '<span class="red">เสีย 1 ตา</span>' : ''}${t.discount ? `<span>ส่วนลด ${t.discount}</span>` : ''}${t.freeParts ? '<span>อะไหล่ฟรี</span>' : ''}</div></div>
         <div class="rooms">${D.ROOMS.map(r => `<div class="room"><div class="rn"><i class="ti ${r.icon}" aria-hidden="true"></i>${r.short}</div>
           ${t.devices.filter(d => Game.modelOf(d.model).room === r.id).map(d => {
