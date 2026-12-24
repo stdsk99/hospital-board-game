@@ -128,3 +128,6 @@ th{background:var(--panel)}
 .podium .p b{font-size:40px;font-family:Kanit,sans-serif}
 textarea{width:100%;min-height:120px;font:14px/1.4 monospace;border-radius:10px;border:1px solid var(--line);padding:8px;background:var(--bg);color:var(--ink)}
 @media(max-width:600px){table{font-size:13px}}
+
+/* ซ่อนจริงเสมอ ไม่ให้ชั้นหน้าต่างบังหน้าจอ */
+[hidden]{display:none!important}

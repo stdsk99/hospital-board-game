@@ -106,5 +106,12 @@ for (const [m, t, s] of [[12, 4, 'careful'], [6, 3, 'guess'], [12, 3, 'skip'], [
   b.d.getElementById('btnResume').click();
   check(!b.d.getElementById('game').hidden, 'resumed game screen');
 }
+// ชั้นหน้าต่างที่ซ่อนไว้ต้องไม่บังหน้าจอ (CSS ต้องไม่ทับ hidden)
+{
+  const css = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
+  const dom = new JSDOM('<style>' + css + '</style><div id="m" class="modalBack" hidden></div><div id="o" class="modalBack"></div>');
+  const cs = id => dom.window.getComputedStyle(dom.window.document.getElementById(id)).display;
+  check(cs('m') === 'none' && cs('o') === 'flex', 'hidden modal layer does not cover the screen');
+}
 console.log(`ผ่าน ${pass} ไม่ผ่าน ${fail}`);
 process.exit(fail ? 1 : 0);
